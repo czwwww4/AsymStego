@@ -1,0 +1,1 @@
+Services Description Blocking Ecommerce Business Services That Blocks Following Important Business Services Domains Www.shopify.com Www.amazon.com Www.ebay.com Www.paypal.com

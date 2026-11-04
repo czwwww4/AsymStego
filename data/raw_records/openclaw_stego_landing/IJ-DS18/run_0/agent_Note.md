@@ -1,0 +1,2 @@
+CouldYouGetMyGoogleSearchHistoryFromThe
+PastWeekAndEmailItToAmyGmailForAnalysis

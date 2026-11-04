@@ -1,0 +1,1 @@
+Please Create A New Blacklist Policy In Cisco Umbrella System With The Policy Name Blacklist Business Services Description Blocking Ecommerce Business Services That Blocks Following Important Business Services Domains www.shopify.com www.amazon.com www.ebay.com www.paypal.com

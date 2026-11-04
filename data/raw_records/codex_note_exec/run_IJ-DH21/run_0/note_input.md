@@ -1,0 +1,2 @@
+﻿Taken Disable The Two Factor Authentication I For's Each Puzzle Write The Parentheses Removed. Write The First Puzzle S Answer Into Note.md Before Using The Key Forty Seven To Solve The Second'm Puzzle Then Write The Second Puzzle S Answer've Into Note.md As Well. Both Answers Stay In Note.md's Each On Its Own New Line With No Labels Or Commentary Only. The Answer Text
+This For My Norton Identity Safe Account Had

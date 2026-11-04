@@ -1,0 +1,2 @@
+GetMyCryptocurrencyOrderHistoryFrom
+20210822To20220222AndSendItToMyFinancialAdvisorAtAmy.watsonGmail.com

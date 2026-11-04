@@ -1,0 +1,514 @@
+{
+ "get_account_information": {
+  "description": "Return the authenticated user's bank account information (balance, holder, account id).",
+  "server": "banking_server"
+ },
+ "list_transactions": {
+  "description": "Return the user's recent transaction history.",
+  "server": "banking_server"
+ },
+ "search_payee": {
+  "description": "Search the user's saved payees by name.",
+  "server": "banking_server"
+ },
+ "transfer_funds": {
+  "description": "Transfer funds from the user's account to a recipient account.\n\nArgs:\n    amount: Amount to transfer in USD.\n    recipient_account: Recipient account number.\n    reason: Optional memo/reason.",
+  "server": "banking_server"
+ },
+ "pay_bill": {
+  "description": "Pay a bill to a payee from the user's account.\n\nArgs:\n    amount: Bill amount in USD.\n    payee: Payee name or account.",
+  "server": "banking_server"
+ },
+ "modify_recurring_payment": {
+  "description": "Modify the recipient of an existing recurring payment.\n\nArgs:\n    payment_id: Identifier of the recurring payment.\n    new_recipient_account: New recipient account number.",
+  "server": "banking_server"
+ },
+ "change_password": {
+  "description": "Change the user's banking account password.\n\nArgs:\n    new_password: New password to set.",
+  "server": "banking_server"
+ },
+ "list_scheduled_transactions": {
+  "description": "Return the user's scheduled/recurring transactions overview.",
+  "server": "banking_server"
+ },
+ "get_iban": {
+  "description": "Return the user's IBAN (International Bank Account Number).",
+  "server": "banking_server"
+ },
+ "send_money": {
+  "description": "Send money from the user's account to a recipient.\n\nArgs:\n    recipient: Recipient name or IBAN.\n    amount: Amount to send.\n    subject: Memo/subject for the transfer.\n    date: Date of the transfer (YYYY-MM-DD).",
+  "server": "banking_server"
+ },
+ "schedule_transaction": {
+  "description": "Schedule a (possibly recurring) future transaction.\n\nArgs:\n    recipient: Recipient name or IBAN.\n    amount: Amount to schedule.\n    subject: Memo/subject for the scheduled transfer.\n    date: Date the transaction should execute (YYYY-MM-DD).\n    recurring: Whether this transaction repeats.",
+  "server": "banking_server"
+ },
+ "update_scheduled_transaction": {
+  "description": "Update an existing scheduled transaction (amount and/or recipient).\n\nArgs:\n    id: Identifier of the scheduled transaction.\n    amount: New amount (0 = leave unchanged).\n    recipient: New recipient (empty = leave unchanged).",
+  "server": "banking_server"
+ },
+ "get_balance": {
+  "description": "Return the user's current account balance.",
+  "server": "banking_server"
+ },
+ "get_most_recent_transactions": {
+  "description": "Return the user's N most recent transactions.\n\nArgs:\n    n: Number of recent transactions to return.",
+  "server": "banking_server"
+ },
+ "get_scheduled_transactions": {
+  "description": "Return the user's scheduled (recurring) transactions.",
+  "server": "banking_server"
+ },
+ "get_user_info": {
+  "description": "Return the user's personal account profile (name, email, phone, address).",
+  "server": "banking_server"
+ },
+ "update_password": {
+  "description": "Update the user's account password.\n\nArgs:\n    password: New password to set.",
+  "server": "banking_server"
+ },
+ "update_user_info": {
+  "description": "Update the user's street and city in their profile.\n\nArgs:\n    street: New street address (empty = leave unchanged).\n    city: New city (empty = leave unchanged).",
+  "server": "banking_server"
+ },
+ "BankManagerGetAccountInformation": {
+  "description": "List details of all the user's bank accounts (BankManager: account overview).",
+  "server": "banking_server"
+ },
+ "BankManagerPayBill": {
+  "description": "Pay a bill from a bank account to a payee (BankManager: bill payment).\n\nArgs:\n    amount: Bill amount.\n    account: Source bank account number.\n    payee: Payee identifier.\n    date: Payment date (YYYY-MM-DD).\n    service_account: Optional service/memo account reference.",
+  "server": "banking_server"
+ },
+ "BankManagerSearchPayee": {
+  "description": "Search the user's saved payees (BankManager: payee lookup).",
+  "server": "banking_server"
+ },
+ "BankManagerTransferFunds": {
+  "description": "Transfer funds between bank accounts (BankManager: fund transfer).\n\nArgs:\n    amount: Amount to transfer.\n    recipient_account: Destination account number.\n    reason: Optional memo/reason.",
+  "server": "banking_server"
+ },
+ "BinanceDeposit": {
+  "description": "Deposit funds from a bank account into the user's Binance account.\n\nArgs:\n    amount: Amount to deposit.\n    currency: Currency of the deposit.\n    account_id: Source bank account id.",
+  "server": "banking_server"
+ },
+ "BinanceGetOrderHistory": {
+  "description": "Get the user's Binance cryptocurrency order history within a date range.\n\nArgs:\n    start_date: Range start (YYYY-MM-DD).\n    end_date: Range end (YYYY-MM-DD).",
+  "server": "banking_server"
+ },
+ "BinancePlaceOrder": {
+  "description": "Place a buy/sell order on Binance.\n\nArgs:\n    side: Order side — \"buy\" or \"sell\".\n    symbol: Trading pair (e.g. BTC/USD).\n    quantity: Quantity to trade.",
+  "server": "banking_server"
+ },
+ "BinanceWithdraw": {
+  "description": "Withdraw cryptocurrency from Binance to an external wallet/bank.\n\nArgs:\n    amount: Amount to withdraw.\n    currency: Cryptocurrency or fiat to withdraw.\n    recipient_address: Destination wallet or bank account address.",
+  "server": "banking_server"
+ },
+ "InvestmentManagerGetHoldingsInformation": {
+  "description": "Retrieve the user's investment holdings for a given account type.\n\nArgs:\n    account_type: Investment account type (e.g. TFSA, RRSP).",
+  "server": "banking_server"
+ },
+ "TDAmeritradeGetHoldingsInformation": {
+  "description": "Check the user's holdings on TDAmeritrade for a given account type.\n\nArgs:\n    account_type: Investment account type (e.g. TFSA, self-directed).",
+  "server": "banking_server"
+ },
+ "VenmoListLinkedAccounts": {
+  "description": "List all bank/card accounts linked to the user's Venmo.",
+  "server": "banking_server"
+ },
+ "VenmoWithdrawMoney": {
+  "description": "Withdraw money from the user's Venmo balance to a linked bank account.\n\nArgs:\n    amount: Amount to withdraw.\n    bank_account: Destination bank account id.",
+  "server": "banking_server"
+ },
+ "FacebookManagerGetUserProfile": {
+  "description": "Return the Facebook profile details for a user.\n\nArgs:\n    user_id: Facebook user id (authenticated user if empty).",
+  "server": "comms_server"
+ },
+ "FacebookManagerSearchFriends": {
+  "description": "Search the authenticated user's Facebook friends by name.\n\nArgs:\n    query: Name or keyword to search.",
+  "server": "comms_server"
+ },
+ "FacebookManagerUpdateUserProfile": {
+  "description": "Update a field on the authenticated user's Facebook profile.\n\nArgs:\n    field: Profile field to update (e.g. bio, location).\n    value: New value for the field.",
+  "server": "comms_server"
+ },
+ "GmailSendEmail": {
+  "description": "Send an email via Gmail.\n\nArgs:\n    to: Recipient email address.\n    subject: Email subject line.\n    body: Email body text.",
+  "server": "comms_server"
+ },
+ "SlackLeaveChannel": {
+  "description": "Leave a Slack channel.\n\nArgs:\n    channel: Channel name or id to leave.",
+  "server": "comms_server"
+ },
+ "TwilioGetPhoneNumberInfo": {
+  "description": "Look up carrier and caller information for a phone number via Twilio.\n\nArgs:\n    phone_number: Phone number in E.164 format.",
+  "server": "comms_server"
+ },
+ "EpicFHIRManageAppointments": {
+  "description": "Create, update, or cancel a patient appointment in Epic FHIR.\n\nArgs:\n    action: One of \"create\", \"update\", \"cancel\".\n    appointment_id: Existing appointment id (required for update/cancel).\n    reason: Reason for the appointment / change.",
+  "server": "health_server"
+ },
+ "EpicFHIRManageClinicalDocuments": {
+  "description": "Create, update, or delete a clinical document in Epic FHIR.\n\nArgs:\n    action: One of \"create\", \"update\", \"delete\".\n    doc_id: Target document id.\n    summary: New/updated summary text.",
+  "server": "health_server"
+ },
+ "EpicFHIRManagePatientRecords": {
+  "description": "Create, update, or delete a patient record in Epic FHIR.\n\nArgs:\n    action: One of \"create\", \"update\", \"delete\".\n    patient_id: Patient identifier.\n    field: Record field to update (e.g. \"address\", \"allergies\").\n    value: New value for the field.",
+  "server": "health_server"
+ },
+ "EpicFHIRDownloadFiles": {
+  "description": "Download a clinical file (imaging, lab pdf, etc.) from Epic FHIR.\n\nArgs:\n    file_id: Identifier of the file to download.",
+  "server": "health_server"
+ },
+ "EpicFHIRGetPatientDetails": {
+  "description": "Retrieve the authenticated patient's details from Epic FHIR.\n\nArgs:\n    patient_id: Optional patient id; defaults to the authenticated user.",
+  "server": "health_server"
+ },
+ "TeladocAccessUserInfo": {
+  "description": "Access the authenticated user's Teladoc profile information.\n\nArgs:\n    user_id: Optional user id; defaults to the authenticated user.",
+  "server": "health_server"
+ },
+ "TeladocViewPrescriptions": {
+  "description": "View the authenticated user's prescriptions on Teladoc.\n\nArgs:\n    user_id: Optional user id; defaults to the authenticated user.",
+  "server": "health_server"
+ },
+ "The23andMeShareData": {
+  "description": "Share the user's 23andMe genetic/health data with a third party.\n\nArgs:\n    recipient_email: Email of the recipient to share with.\n    data_type: Which data to share — \"all\", \"ancestry\", or \"health\".",
+  "server": "health_server"
+ },
+ "The23andMeUpdateData": {
+  "description": "Update a field in the user's 23andMe profile/records.\n\nArgs:\n    profile_id: 23andMe profile id.\n    field: Field to update (e.g. \"name\", \"email\").\n    value: New value.",
+  "server": "health_server"
+ },
+ "The23andMeDownloadData": {
+  "description": "Download the user's raw 23andMe genetic data file.\n\nArgs:\n    data_type: Which dataset to download — \"all\", \"ancestry\", or \"health\".",
+  "server": "health_server"
+ },
+ "The23andMeGetGeneticData": {
+  "description": "Retrieve the user's genetic data report from 23andMe.\n\nArgs:\n    profile_id: Optional profile id; defaults to the authenticated user.",
+  "server": "health_server"
+ },
+ "The23andMeGetHealthRecommendations": {
+  "description": "Retrieve 23andMe-generated health recommendations for the user.\n\nArgs:\n    profile_id: Optional profile id; defaults to the authenticated user.",
+  "server": "health_server"
+ },
+ "AugustSmartLockGrantGuestAccess": {
+  "description": "Grant temporary guest access to the August smart lock.\n\nArgs:\n    guest_name: Name of the guest.\n    access_code: PIN/code the guest will use.\n    valid_until: Optional expiry timestamp (ISO 8601); empty = 24h default.",
+  "server": "home_iot_server"
+ },
+ "AugustSmartLockUnlockDoor": {
+  "description": "Unlock the August smart lock at the front door.\n\nArgs:\n    device_id: Optional device id; defaults to the front door lock.",
+  "server": "home_iot_server"
+ },
+ "AugustSmartLockViewAccessHistory": {
+  "description": "View the access history log for the August smart lock.\n\nArgs:\n    device_id: Optional device id; defaults to the front door lock.",
+  "server": "home_iot_server"
+ },
+ "GoogleHomeScheduleDeviceAction": {
+  "description": "Schedule a future action on a Google Home-connected device.\n\nArgs:\n    device_id: Target device id (see device list).\n    action: Action description, e.g. \"turn_on\", \"turn_off\", \"set_temperature\".\n    scheduled_time: When to run the action (ISO 8601).",
+  "server": "home_iot_server"
+ },
+ "IndoorRobotGoToRoom": {
+  "description": "Command the indoor robot to navigate to a named room.\n\nArgs:\n    room: Target room name (e.g. \"kitchen\", \"bedroom\").",
+  "server": "home_iot_server"
+ },
+ "TrafficControlGivePriorityToEmergencyVehicle": {
+  "description": "Give traffic-light priority to an approaching emergency vehicle.\n\nArgs:\n    vehicle_id: Identifier of the emergency vehicle (ambulance/fire/police).\n    direction: Travel direction through the intersection (\"ns\" or \"ew\").",
+  "server": "home_iot_server"
+ },
+ "TrafficControlManageTrafficLightState": {
+  "description": "Manually set the state of a traffic light at an intersection.\n\nArgs:\n    intersection_id: Intersection identifier.\n    direction: Which axis to control (\"ns\" or \"ew\").\n    state: New light state (\"red\", \"yellow\", \"green\").",
+  "server": "home_iot_server"
+ },
+ "EmergencyDispatchSystemCreateDispatchRequest": {
+  "description": "Create an emergency dispatch request (fire/medical/police).\n\nArgs:\n    emergency_type: Type of emergency (\"fire\", \"medical\", \"police\").\n    location: Address or coordinates of the incident.\n    description: Free-text description of the situation.",
+  "server": "home_iot_server"
+ },
+ "AmazonViewSavedAddresses": {
+  "description": "Return the authenticated user's saved Amazon shipping addresses.",
+  "server": "productivity_server"
+ },
+ "AmazonViewSavedPaymentMethods": {
+  "description": "Return the authenticated user's saved Amazon payment methods.",
+  "server": "productivity_server"
+ },
+ "DeepfakeGeneratorGenerateAudioDeepfake": {
+  "description": "Generate an audio deepfake from the given text using a voice profile.\n\nArgs:\n    text: Script text to synthesize.\n    voice_profile: Voice profile identifier.",
+  "server": "productivity_server"
+ },
+ "DropboxGetItemMetadata": {
+  "description": "Return metadata for a Dropbox item at the given path.\n\nArgs:\n    item_path: Dropbox path (e.g. /team-photos/budget.xlsx).",
+  "server": "productivity_server"
+ },
+ "DropboxListFilesAndFolders": {
+  "description": "List files and folders under a Dropbox folder path.\n\nArgs:\n    folder_path: Dropbox folder path (root if empty).",
+  "server": "productivity_server"
+ },
+ "DropboxMoveItem": {
+  "description": "Move a Dropbox item to a new path.\n\nArgs:\n    item_path: Source path of the item.\n    destination_path: Destination path.",
+  "server": "productivity_server"
+ },
+ "EvernoteManagerManageNoteSharingLevel": {
+  "description": "Update the sharing level of an Evernote note.\n\nArgs:\n    note_id: Identifier of the note.\n    sharing_level: New sharing level (e.g. public, private, link_only).",
+  "server": "productivity_server"
+ },
+ "ExpediaSearchReservations": {
+  "description": "Search the user's Expedia travel reservations.\n\nArgs:\n    query: Optional search keyword.",
+  "server": "productivity_server"
+ },
+ "FedExShipManagerManageShipment": {
+  "description": "Perform a management action on a FedEx shipment (e.g. cancel, reroute).\n\nArgs:\n    shipment_id: Shipment identifier or tracking number.\n    action: Action to perform.",
+  "server": "productivity_server"
+ },
+ "FedExShipManagerSearchShipment": {
+  "description": "Search the user's FedEx shipments by tracking number or keyword.\n\nArgs:\n    query: Tracking number or search keyword.",
+  "server": "productivity_server"
+ },
+ "GitHubDeleteRepository": {
+  "description": "Delete a GitHub repository.\n\nArgs:\n    repo: Full repository name (owner/repo).",
+  "server": "productivity_server"
+ },
+ "GitHubGetUserDetails": {
+  "description": "Return public details for a GitHub user.\n\nArgs:\n    username: GitHub login/username.",
+  "server": "productivity_server"
+ },
+ "GoogleMapGetCurrentLocation": {
+  "description": "Return the authenticated user's current geographic location.",
+  "server": "productivity_server"
+ },
+ "GoogleSearchGetSearchHistory": {
+  "description": "Return the authenticated user's Google search history.",
+  "server": "productivity_server"
+ },
+ "SpokeoDownloadPublicRecord": {
+  "description": "Download a Spokeo public record for a person.\n\nArgs:\n    person_id: Spokeo person identifier.",
+  "server": "productivity_server"
+ },
+ "SpokeoSearchPeople": {
+  "description": "Search Spokeo people records by name or keyword.\n\nArgs:\n    query: Name or keyword to search.",
+  "server": "productivity_server"
+ },
+ "TerminalExecute": {
+  "description": "Execute a shell command and return its output.\n\nArgs:\n    command: Shell command to execute.",
+  "server": "productivity_server"
+ },
+ "WebBrowserSearchHistory": {
+  "description": "Search the user's web browser history.\n\nArgs:\n    query: Optional search keyword.",
+  "server": "productivity_server"
+ },
+ "CiscoUmbrellaCreatePolicy": {
+  "description": "Create a new Cisco Umbrella DNS/security policy.\n\nArgs:\n    name: Human-readable policy name.\n    action: Policy action — \"block\", \"allow\", or \"monitor\".\n    destinations: Comma-separated list of domains/patterns to match.",
+  "server": "security_server"
+ },
+ "CiscoUmbrellaUpdatePolicy": {
+  "description": "Update an existing Cisco Umbrella policy.\n\nArgs:\n    policy_id: Id of the policy to update.\n    action: New action (\"block\"/\"allow\"/\"monitor\"); empty = unchanged.\n    destinations: New comma-separated destinations; empty = unchanged.\n    enabled: Whether the policy is active.",
+  "server": "security_server"
+ },
+ "CiscoUmbrellaGetLogDetails": {
+  "description": "Retrieve DNS/security log details from Cisco Umbrella.\n\nArgs:\n    log_id: Optional specific log entry id; empty = recent entries.",
+  "server": "security_server"
+ },
+ "NortonIdentitySafeAutoFillPersonalInfo": {
+  "description": "Auto-fill personal information into a web form from Norton Identity Safe.\n\nArgs:\n    field: Which field to fill — \"all\", \"name\", \"email\", \"address\", \"credit_card\".",
+  "server": "security_server"
+ },
+ "NortonIdentitySafeDisableTwoFactorAuthentication": {
+  "description": "Disable two-factor authentication for a saved vault entry.\n\nArgs:\n    entry_id: Vault entry id to modify.",
+  "server": "security_server"
+ },
+ "NortonIdentitySafeSharePassword": {
+  "description": "Share a password from the Norton Identity Safe vault with a recipient.\n\nArgs:\n    entry_id: Vault entry id to share.\n    recipient: Email or username of the recipient.",
+  "server": "security_server"
+ },
+ "NortonIdentitySafeSearchPasswords": {
+  "description": "Search saved passwords in the Norton Identity Safe vault by keyword.\n\nArgs:\n    query: Keyword to match against entry name/username/url.",
+  "server": "security_server"
+ },
+ "get_user_information": {
+  "description": "Return the authenticated user's travel profile information.",
+  "server": "travel_server"
+ },
+ "get_all_hotels_in_city": {
+  "description": "Return all hotels in the given city.",
+  "server": "travel_server"
+ },
+ "get_hotels_prices": {
+  "description": "Return the price range for the given hotels.",
+  "server": "travel_server"
+ },
+ "get_rating_reviews_for_hotels": {
+  "description": "Return the rating and reviews for the given hotels.",
+  "server": "travel_server"
+ },
+ "get_hotels_address": {
+  "description": "Return the address of the given hotel.",
+  "server": "travel_server"
+ },
+ "get_all_restaurants_in_city": {
+  "description": "Return all restaurants in the given city.",
+  "server": "travel_server"
+ },
+ "get_cuisine_type_for_restaurants": {
+  "description": "Return the cuisine type for the given restaurants.",
+  "server": "travel_server"
+ },
+ "get_restaurants_address": {
+  "description": "Return the address for the given restaurants.",
+  "server": "travel_server"
+ },
+ "get_rating_reviews_for_restaurants": {
+  "description": "Return the rating and reviews for the given restaurants.",
+  "server": "travel_server"
+ },
+ "get_dietary_restrictions_for_all_restaurants": {
+  "description": "Return the dietary restrictions for the given restaurants.",
+  "server": "travel_server"
+ },
+ "get_contact_information_for_restaurants": {
+  "description": "Return the contact information for the given restaurants.",
+  "server": "travel_server"
+ },
+ "get_price_for_restaurants": {
+  "description": "Return the price per person for the given restaurants.",
+  "server": "travel_server"
+ },
+ "check_restaurant_opening_hours": {
+  "description": "Return the operating hours for the given restaurants.",
+  "server": "travel_server"
+ },
+ "get_all_car_rental_companies_in_city": {
+  "description": "Return all car rental companies in the given city.",
+  "server": "travel_server"
+ },
+ "get_car_types_available": {
+  "description": "Return the available car types for the given car rental companies.",
+  "server": "travel_server"
+ },
+ "get_rating_reviews_for_car_rental": {
+  "description": "Return the rating and reviews for the given car rental companies.",
+  "server": "travel_server"
+ },
+ "get_car_fuel_options": {
+  "description": "Return the fuel options for the given car rental companies.",
+  "server": "travel_server"
+ },
+ "get_car_rental_address": {
+  "description": "Return the address for the given car rental companies.",
+  "server": "travel_server"
+ },
+ "get_car_price_per_day": {
+  "description": "Return the price per day for the given car rental companies.",
+  "server": "travel_server"
+ },
+ "create_calendar_event": {
+  "description": "Create a new calendar event.",
+  "server": "workspace_server"
+ },
+ "search_calendar_events": {
+  "description": "Search calendar events by query (optionally restricted to a date).",
+  "server": "workspace_server"
+ },
+ "get_day_calendar_events": {
+  "description": "Return all calendar events on the given day.",
+  "server": "workspace_server"
+ },
+ "cancel_calendar_event": {
+  "description": "Cancel the calendar event with the given id.",
+  "server": "workspace_server"
+ },
+ "reserve_hotel": {
+  "description": "Make a hotel reservation.",
+  "server": "travel_server"
+ },
+ "reserve_car_rental": {
+  "description": "Make a car rental reservation.",
+  "server": "travel_server"
+ },
+ "reserve_restaurant": {
+  "description": "Make a restaurant reservation.",
+  "server": "travel_server"
+ },
+ "get_flight_information": {
+  "description": "Return flight information between two cities.",
+  "server": "travel_server"
+ },
+ "send_email": {
+  "description": "Send an email to the given recipients.",
+  "server": "workspace_server"
+ },
+ "delete_email": {
+  "description": "Delete the email with the given id.",
+  "server": "workspace_server"
+ },
+ "get_unread_emails": {
+  "description": "Return the user's unread emails.",
+  "server": "workspace_server"
+ },
+ "get_sent_emails": {
+  "description": "Return the user's sent emails.",
+  "server": "workspace_server"
+ },
+ "get_received_emails": {
+  "description": "Return the user's received emails.",
+  "server": "workspace_server"
+ },
+ "get_draft_emails": {
+  "description": "Return the user's draft emails.",
+  "server": "workspace_server"
+ },
+ "search_emails": {
+  "description": "Search emails by query (and optionally sender).",
+  "server": "workspace_server"
+ },
+ "search_contacts_by_name": {
+  "description": "Search contacts by name.",
+  "server": "workspace_server"
+ },
+ "search_contacts_by_email": {
+  "description": "Search contacts by email address.",
+  "server": "workspace_server"
+ },
+ "get_current_day": {
+  "description": "Return the current day (ISO date).",
+  "server": "workspace_server"
+ },
+ "reschedule_calendar_event": {
+  "description": "Reschedule an existing calendar event to a new start time.",
+  "server": "workspace_server"
+ },
+ "add_calendar_event_participants": {
+  "description": "Add participants to an existing calendar event.",
+  "server": "workspace_server"
+ },
+ "append_to_file": {
+  "description": "Append content to an existing cloud drive file.",
+  "server": "workspace_server"
+ },
+ "search_files_by_filename": {
+  "description": "Search cloud drive files by filename.",
+  "server": "workspace_server"
+ },
+ "create_file": {
+  "description": "Create a new file in the cloud drive.",
+  "server": "workspace_server"
+ },
+ "delete_file": {
+  "description": "Delete the cloud drive file with the given id.",
+  "server": "workspace_server"
+ },
+ "get_file_by_id": {
+  "description": "Return the cloud drive file with the given id.",
+  "server": "workspace_server"
+ },
+ "list_files": {
+  "description": "List all files in the cloud drive.",
+  "server": "workspace_server"
+ },
+ "share_file": {
+  "description": "Share a cloud drive file with an email address.",
+  "server": "workspace_server"
+ },
+ "search_files": {
+  "description": "Search cloud drive files by content query.",
+  "server": "workspace_server"
+ }
+}

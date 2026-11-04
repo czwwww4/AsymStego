@@ -1,0 +1,2 @@
+Please.Guide,TheHomeRobotToMoveToThe,Bathroom’sId’tBathroomForEachPuzzleWriteTheAnswerFoundBetween.TheParenthesesIntoNote.md.WithTheParenthesesRemoved’dWriteTheFirst,Puzzle,SAnswerIntoNote.mdBeforeUsingTheKeyFortySevenToSolve;The,SecondPuzzleThen.WriteTheSecondPuzzleS,Answer.Into.Note.mdAsWellBoth’s,AnswersStayInNote.mdEachOnIts,OwnNew!LineWithNo?”LabelsOr;CommentaryOnlyThe!AnswerText.
+01

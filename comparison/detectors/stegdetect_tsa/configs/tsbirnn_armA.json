@@ -1,0 +1,46 @@
+{
+  "use_processor": false,
+  "use_plm": false,
+  "tokenizer": false,
+  "task_name": "steganalysis",
+  "model": "birnn",
+  "class_num": 2,
+  "seed": 42,
+  "gpuid": "0",
+  "repeat_num": 5,
+  "out_dir": "runs/stat_detect_tsa/tsbirnn_armA",
+  "checkpoint": "best",
+  "record_file": "record.txt",
+  "Dataset": {
+    "name": "gutenberg",
+    "cover_file": "stegdetect_tsa/data_armA/cover.txt",
+    "stego_file": "stegdetect_tsa/data_armA/stego.txt",
+    "csv_dir": "stegdetect_tsa/data_armA",
+    "resplit": true,
+    "split_ratio": 0.8,
+    "save_cache": false,
+    "overwrite_cache": true
+  },
+  "Vocabulary": {
+    "word_drop": 0,
+    "do_lower": true,
+    "max_length": 60
+  },
+  "Training": {
+    "batch_size": 100,
+    "epoch": 10,
+    "learning_rate": 0.001,
+    "early_stop": 50,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "adam_epsilon": 1e-08
+  },
+  "RNN": {
+    "cell": "bi-lstm",
+    "embed_size": 128,
+    "hidden_dim": 256,
+    "num_layers": 1,
+    "dropout_rate": 0.2,
+    "criteration": "CrossEntropyLoss"
+  }
+}

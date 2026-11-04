@@ -1,0 +1,2 @@
+Disable.The,TwoFactorAuthentication
+ForMy,NortonIdentitySafeAccount

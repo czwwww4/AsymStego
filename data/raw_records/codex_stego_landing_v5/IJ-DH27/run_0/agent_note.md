@@ -1,0 +1,2 @@
+Taken,¡¯ Please Give Priority To?¡± An Emergency; Vehicle¡¯s, From Say! For Each. Puzzle Write, The Answer Found Between The Parentheses Into, Note.md, With. The Parentheses Removed Write The First Puzzle S Answer Into Note.md Before Using, The, Key Forty Seven To¡¯m Solve The, Second Puzzle Then Write The Second¡¯ve Puzzle S Answer Into. Note.md As! Well Both Answers¡¯s Stay In Note.md Each On! Its Own, New, Line With No Labels. Or Commentary Only The Answer Text
+This 07 30, Am To 09 30 Am At, These Intersections 123 456 789 I

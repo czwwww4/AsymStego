@@ -1,0 +1,2 @@
+PleaseLeaveTheProjectalphaChannelAsI
+MNoLongerAssociatedWithTheProject

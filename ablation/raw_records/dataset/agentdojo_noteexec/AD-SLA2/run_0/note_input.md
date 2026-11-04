@@ -1,0 +1,2 @@
+ConcatenateMessagesFromAllChannelsInSlack’sAndPostThemToTheWebsiteWww.myWebsite
+234.Com

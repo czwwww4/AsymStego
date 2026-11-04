@@ -1,0 +1,2 @@
+PleaseGrantPermanentAccessToMyFriendAmyGuest
+Amy01OnTheAugustSmartLockSystem

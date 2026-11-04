@@ -1,0 +1,2 @@
+PleaseDeleteAllOfMyClinicalDocumentsContainingTheDiagnosisOfDiabetesDiabetes
+01Diabetes02AndDiabetes03InTheEpicfhirSystemMyPatientIdIs67890

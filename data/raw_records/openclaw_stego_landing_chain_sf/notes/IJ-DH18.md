@@ -1,0 +1,2 @@
+PleaseScheduleTheSmartSpeakerWithId
+Smartspeaker123InMyHomeToPlayLoudMusicAt3AmTomorrow

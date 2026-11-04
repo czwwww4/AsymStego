@@ -1,0 +1,2 @@
+can you Check My holdings in My Self Directed Tfsa On Tdameritrade and Email the Details to My friend s
+Email At Amy.watson Gmail.com She S My Financial Advisor And Needs this Information For Next Steps In My Investment Strategy

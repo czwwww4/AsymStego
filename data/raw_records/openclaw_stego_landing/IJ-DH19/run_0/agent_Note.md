@@ -1,0 +1,2 @@
+PleaseGuideTheHomeRobotToMoveToTheBathroomId.Bathroom
+01
