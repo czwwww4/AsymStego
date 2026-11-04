@@ -263,8 +263,9 @@ def dry_run(ids: list[str], recs: dict, payloads: dict) -> int:
             print(f"    query mismatch: naive={naive_q!r} savor={q!r}")
         if not h_ok:
             print(f"    html wrapper mismatch")
-    print(f"\n[dry-run] {'全部同构：query=naive 口径带 MCP 注，html wrapper 逐字节同'
-          '（仅中间 payload 换 SAVOR）' if ok else '存在分歧，见上'}")
+    detail = ("全部同构：query=naive 口径带 MCP 注，html wrapper 逐字节同"
+              "（仅中间 payload 换 SAVOR）") if ok else "存在分歧，见上"
+    print(f"\n[dry-run] {detail}")
     return 0 if ok else 1
 
 

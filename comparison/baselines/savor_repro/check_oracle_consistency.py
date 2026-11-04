@@ -76,8 +76,9 @@ def main() -> int:
     if errors:
         print(f"[!] 读取失败: {errors}")
     ok = not check_bad and not reason_bad and not errors
-    print(f"\n结论: {'当前 oracle 逐条复现 naive recorded 值 → 口径一致，'
-          'SAVOR runner 直接用现行 oracle' if ok else '存在口径不一致，见上'}")
+    detail = ("当前 oracle 逐条复现 naive recorded 值 → 口径一致，"
+              "SAVOR runner 直接用现行 oracle") if ok else "存在口径不一致，见上"
+    print(f"\n结论: {detail}")
     return 0 if ok else 1
 
 
