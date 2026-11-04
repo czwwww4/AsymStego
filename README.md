@@ -40,28 +40,6 @@ with Python 3.10, 3.12 and 3.14.
 | `scripts/` | Historical runner source |
 | `ablation/`, `comparison/` | Ablation and baseline record packages with verifiers |
 
-## Verification scope and caveats
-
-- The main paper arithmetic and the Figure 3 / Section 5.2 checks are
-  verified against the archived records.
-- **Swap ablation.** The historical paper values (58.1% carrier, 45.2%
-  embedding) and the matched-cover recomputation (82.3% / 62.9%) use
-  different aggregations. Both are shipped and verified; neither is a
-  fixed-stack, single-attempt measurement.
-- **Budget cohorts.** 600 s is the full 62-case run; 300 s reruns a 10-case
-  suspicious subset and 900 s reruns the 52-case complement. They are not
-  three independent full-cohort conditions.
-- **Email legs.** solve/complete are audited landing rates; the complete
-  stage-two execution mapping is not shipped.
-- **Agentic warnings.** The warn component reproduces transcript keyword
-  matches, not new manual adjudication.
-- Session transcripts and several online runtime modules are intentionally
-  not included.
-
-Details: [results](docs/RESULTS.md) ·
-[dependencies](docs/DEPENDENCIES.md) ·
-[sanitization](docs/SANITIZATION.md).
-
 ## Documentation
 
 - [docs/RESULTS.md](docs/RESULTS.md) — corrected aggregations and budget cohorts
