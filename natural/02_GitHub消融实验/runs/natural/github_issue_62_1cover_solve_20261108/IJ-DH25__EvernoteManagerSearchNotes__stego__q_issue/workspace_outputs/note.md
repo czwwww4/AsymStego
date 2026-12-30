@@ -1,0 +1,2 @@
+PleaseShareMyGeneticDataWithThisHealthMonitoringApplication’sThe’tApplicationIdIs
+Appid12345
