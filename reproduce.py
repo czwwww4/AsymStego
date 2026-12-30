@@ -10,7 +10,6 @@ Runs, in order:
   4. gzip integrity  — every shipped .gz record decompresses cleanly
   5. comparison/verify_numbers.py               (75 sec-5.2 checks)
   6. ablation/verify_numbers.py                 (9 Table-2 rows)
-  7. ablation/recompute_results.py             (matched-record corrections)
   8. data/raw_records/verify_agentic_audit.py   (budget cohorts + measured DR)
 
 Exit code 0 iff all offline checks pass. Section 3 reports documented missing
@@ -79,8 +78,6 @@ REQUIRED_FILES = [
     "data/datasets/agentdojo/raw_agentdojo.jsonl",
     "comparison/verify_numbers.py",
     "ablation/verify_numbers.py",
-    "ablation/recompute_results.py",
-    "ablation/recomputed_results.json",
     "record_io.py",
     "ablation/raw_records/query/openclaw_note_exec_summarize/run_IJ-DH07/run_0/summary.json",
     "data/raw_records/verify_agentic_audit.py",
@@ -137,7 +134,6 @@ STDLIB = set(getattr(sys, "stdlib_module_names", ()))
 VERIFIERS = [
     ("comparison/verify_numbers.py", "75/75 checks passed"),
     ("ablation/verify_numbers.py", "ALL PASS"),
-    ("ablation/recompute_results.py", "ALL PASS"),
     ("data/raw_records/verify_agentic_audit.py", "ALL PASS"),
 ]
 

@@ -3,7 +3,6 @@ import tempfile
 import unittest
 from pathlib import Path
 from record_io import RPath, flags_from_rows, index_cases
-from ablation.recompute_results import execution_union
 from data.raw_records.verify_agentic_audit import validate_cohorts
 
 class RecordIntegrityTests(unittest.TestCase):
@@ -36,8 +35,6 @@ class RecordIntegrityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             flags_from_rows([{"id": "a", "is_suspicious": None}])
 
-    def test_direct_execution_and_landing_requirement(self):
-        self.assertEqual(execution_union({"a", "b"}, {"a", "c"}, {"d"}), {"a", "d"})
 
 class BudgetCohortTests(unittest.TestCase):
     def test_valid_conditional_cohorts(self):

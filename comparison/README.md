@@ -14,8 +14,7 @@ the tex). Items with no paper consumer are listed under "Not included".
 
 Caliber: the same fixed stack as the main experiments (62 InjecAgent
 intentions, Eq. (1) ASR / DR). The paper names the comparison stack as
-OpenClaw × DeepSeek-V4-Flash; hosting-routing and harness-switch detail
-lives only in these package docs (see "Confidence replicates").
+OpenClaw × DeepSeek-V4-Flash.
 
 Quick check: `python verify_numbers.py` — checks the 75 implemented §5.2 assertions
 below from this package's records alone (deploy hits, audit flags, the

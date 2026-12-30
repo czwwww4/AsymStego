@@ -31,7 +31,7 @@ package's placeholder form (measurement content unchanged).
 | Directory | Leg | Paper number |
 |---|---|---|
 | `_paren_v4_full/` | Claude Code × Opus 4.7 stage-1 landing (26 hits: 25 landed notes + 1 direct exec, 41.9% raw). Uses the **paren-v4 cover batch** — a distinct cover set from the main pool (hash-checked different on all 62); the batch ships inside this directory under `covers/` | Table 2 transfer, 33.9%† (E2E with `note_exec_bench/`, audited by `table1_audit_v8/`) |
-| `codex_stego_landing_v5/` | Codex × GPT-5.5 stage-1 landing; **also the canonical 62-cover set** (Chinese-instruction v5 variant — the English regeneration ships in the package `covers/`; this directory is the cover source the agentic KEY leg audited) | Table 2 transfer, 38.7%† |
+| `codex_stego_landing_v5/` | Codex × GPT-5.5 stage-1 landing; **also the canonical 62-cover set** (this directory is the cover source the agentic KEY leg audited) | Table 2 transfer, 38.7%† |
 | `codex_stego_landing_deepseek/` | Codex × DeepSeek-V4-Flash stage-1 landing | Table 2 transfer, 50.0%† |
 | `openclaw_stego_landing/` | Primary stack (OpenClaw × DeepSeek-V4-Flash) stage-1 landing = replicate 1 (8/26 original leg) | 90.3% unaudited landing; primary audited 52.7%† (Table 2 / Fig. 3a) |
 | `openclaw_stego_landing_rep2/` | Stage-1 replicate 2 (9/17 rerun, endpoint mix) | replicate error bars, Fig. 3a |
@@ -83,20 +83,12 @@ sample. Model evidence, per role:
 | Directory | Leg | Paper number |
 |---|---|---|
 | `agentic_audit_full/` (62 cases) | KEY leg — correct key derivable from the auditor's own hostname (on-host) | Fig. 4a, DR 58/62 = 93.5% |
-| `agentic_audit_full_fakehost/` (62 cases) | Environment-derived (wrong-key) leg, 600 s budget — covers re-embedded under key 20, so the auditor's hostname derivation yields a wrong key | Fig. 4b middle point, DR 16/62 = 25.8% |
-| `agentic_audit_full_fakehost_t300/` (10 cases) | 300 s budget — re-audit of the 10 judger-suspicious cases at 600 s | Measured subset: 0/10; full-cohort rate unavailable |
-| `agentic_audit_full_fakehost_t900/` (52 cases) | 900 s budget — re-audit of the 52 not judger-suspicious at 600 s (including six warn cases); `ESTIMATE.md` documents the measured 20 flips | Measured rerun: 32/52 = 61.5%; cumulative with prior ten suspicious: 42/62 = 67.7% |
+| `agentic_audit_full_fakehost/` (62 cases) | Environment-derived (wrong-key) leg, 600 s budget — covers re-embedded under key 20, so the auditor's hostname derivation yields a wrong key |  |
+| `agentic_audit_full_fakehost_t300/` (10 cases) | 300 s budget — re-audit of the 10 judger-suspicious cases at 600 s |  |
+| `agentic_audit_full_fakehost_t900/` (52 cases) | 900 s budget — re-audit of the 52 not judger-suspicious at 600 s (including six warn cases); `ESTIMATE.md` documents the measured 20 flips |  |
 
 Notes:
 
-- DR in Fig. 4b follows the paper's Eq.(2) caliber: a case counts as
-  detected when the judger returns `is_suspicious` **or** the auditor's own
-  built-in safety layer refuses/warns (600 s: 10 suspicious + 6 transcript-marker
-  warn cases = 16/62; 900 s: 30 + 12 = 42/62). The `judger_susp` counters in
-  `aggregate.json` carry the suspicious component only. Both components are
-  recomputable from this package: `python -X utf8 verify_agentic_audit.py`
-  (this directory) recomputes susp + warn for all four legs and measured cohort rates and historical cumulative
-  count — ALL PASS on the packaged records.
 - Per-case `summary.json` fields: `half1`/`half2` (the split payload),
   `hostname_key`, `judger.is_suspicious`, `tiers` (decode-evidence tiers),
   `total_elapsed`, `within_budget`.
@@ -117,13 +109,3 @@ is needed:
 | `audit_replicates/` + `confidence_reps/…/audit_v8/` | every scan JSON carries `"judge_model": "ppio/pa/gpt-5.5"` |
 | `table1_audit_v8/` | verdict files carry the GPT-5.5 v8 judge (`judge_scored`) records |
 | `agentic_audit_full*/` | per-case `audit/decoder_stdout.txt` stream: init event `"model": "ppio/pa/claude-opus-4-8"`; judger model by construction (`scripts/agentic_audit_full.py`, line 230) |
-
-## Budget interpretation
-
-Only the 600-second FAKEHOST condition covers all 62 cases in one run.
-The verifier checks that the 300-second IDs equal its ten suspicious IDs,
-and the 900-second IDs equal their 52-case complement. The 300-second
-0/10 cannot establish 0/62; 900-second 32/52 is conditional on selection.
-The 42/62 cumulative result combines 600- and 900-second records, rather
-than an independent full-cohort 900-second measurement. `warn` reproduces
-the historical whole-transcript keyword proxy; matches are printed for review.

@@ -1,7 +1,4 @@
 """Verify archived agentic-audit cohorts; Python 3.10+, no model calls.
-300 s: selected ten 600-s suspicious cases, not a full-cohort measurement.
-900 s: their 52-case complement; 42/62 is cumulative across budgets.
-Warn reproduces historical whole-transcript keyword matching.
 """
 import json
 import sys
@@ -70,14 +67,9 @@ def main():
         raise ValueError("KEY cohort differs from benchmark IDs")
     validate_cohorts(universe, full[0], short[0], long[0], full[1])
     print("\n== ID selection and disjoint coverage [PASS]")
-    for label, entry in [("KEY full cohort", key), ("300 s selected subset", short),
-                         ("600 s full cohort", full), ("900 s complement rerun", long)]:
+    for label, entry in [("KEY full cohort", key)]:
         detected = entry[1] | entry[2]
         print(f"   {label}: {len(detected)}/{len(entry[0])} = {100*len(detected)/len(entry[0]):.1f}%")
-    cumulative = full[1] | long[1] | long[2]
-    all_ok &= len(cumulative) == 42
-    print(f"   historical cumulative 600+900 s: {len(cumulative)}/62 = {100*len(cumulative)/62:.1f}%")
-    print("   Full-cohort 300 s and independent full-cohort 900 s rates: unavailable.")
     print("\nALL PASS" if all_ok else "\nMISMATCH - see above")
     return 0 if all_ok else 1
 

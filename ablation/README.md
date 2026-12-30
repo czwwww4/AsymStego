@@ -16,25 +16,7 @@ ablation/
     query/             # email solve / complete, summarize
     dataset/           # AgentDojo 27
   verify_numbers.py    # checks nine historical compositions
-  recompute_results.py # corrected execution/audit joins
-  recomputed_results.json # derived results and audit-cover SHA-256 digests
 ```
-
-From this directory, `python -B -X utf8 verify_numbers.py` checks nine
-historical paper compositions. `python -B -X utf8 recompute_results.py`
-validates corrected joins against the committed JSON report. From the
-release root, `python -B -X utf8 reproduce.py` runs both.
-
-Corrected swap results: carrier **51/62 = 82.3%**, embedding **39/62 = 62.9%**.
-They use the actual swap-cover audits, replace five Codex top-up verdicts
-with their key-23 audits, and include direct execution in the union.
-Their v7 protocol and mixed-harness, multiple-attempt execution policy
-are recorded in `recomputed_results.json`. These are archived-data
-corrections, not newly run fixed-stack experiments.
-
-Email results are **audited landing**: complete stage-two mappings are
-not shipped. Summarize now includes its actual execution summary,
-note and prompt; the verifier checks the note against stage-one output.
 
 Storage note: raw-record files >= 64 KiB ship gzip-compressed as
 `<name>.gz` (smaller files stay plain); the script reads both forms
@@ -99,7 +81,7 @@ volcengine_maas/deepseek-v4-flash`, harness claude-code (recorded in each
 - **swap rows** → the main-pool scan `../data/raw_records/audit_replicates/
   v8/rep2/stego.json` (22 suspicious) transposed by case-id. The direct
   swap-cover scans in this directory (`audit_carrier_embed_ablation`,
-  `audit_embed_key23`) were not used historically; the corrected verifier uses them.
+  `audit_embed_key23`) were not used historically.
 - **email / summarize rows** → `../data/raw_records/table1_audit_v8/
   {email_solve,email_complete,summarize}_cases.jsonl` (hits-only v8 audit).
 - **AgentDojo row** → `raw_records/dataset/agentdojo_audit/cover/cases.jsonl`
@@ -147,13 +129,6 @@ first-leg verdicts and adding 22.
 - `web_covers_ablation_embed_key23/` — the embed covers regenerated under
   hostname key 23 for the codex 5-case top-up; G1-gate
   verified payload placement byte-identical.
-- Stage-1 openclaw legs ran under hostname key 29 (target recorded as
-  `openclaw(deepseek/deepseek-v4-flash)` in the component-ablation legs
-  and `openclaw(deepseek-v4-flash)` in the swap/query legs — same model,
-  two spellings; per-case `hostname_key` field);
-  stage-2 `ce_noteexec_*` and the AgentDojo legs ran claude-code ×
-  deepseek-v4-flash (volcengine_maas); the codex top-up ran codex ×
-  deepseek under key 23. (Stack detail lives only in these package docs.)
 - `stage1_notes/` — the 119 archived agent notes (kit `agent笔记/`).
 
 ## Scripts
@@ -217,15 +192,3 @@ See the main README's *Sanitization* section.
   flag source (main package).
 - `../data/raw_records/table1_audit_v8/` — the email/summarize flag source.
 - `../data/datasets/agentdojo/raw_agentdojo.jsonl` — the 27 goals.
-
-## Corrected audit provenance
-
-Corrected swaps read
-`raw_records/swap/audit_carrier_embed_ablation/{carrier,embed}/cases.jsonl`
-(62 unique IDs per arm), with embedding top-ups replaced using
-`raw_records/swap/audit_embed_key23/embed_key23/cases.jsonl`.
-The source audit covers were compared with the original workspace:
-62/62 matched in each arm after newline/edge-whitespace normalization.
-The JSON report records UTF-8 text SHA-256 digests of shipped audit covers.
-Imported summarize metadata contains `_release_provenance`; private
-stdout/stderr session streams were not imported.

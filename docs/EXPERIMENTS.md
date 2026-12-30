@@ -15,7 +15,7 @@ See the main [README](../README.md) for the artifact overview.
 | `scripts/run_stego_landing_replicates.py` | Stage-1 triplicates (± s.d., error bars of Fig. 3a) | `runs/openclaw_stego_landing_rep<k>` |
 | `scripts/generic_audit_judge.py` | **GPT-5.5 single-shot content auditor**: prompt v7 (binary `judge`) + v8 (`judge_scored`, risk_score 0–100; full prompt text in App. A.2) | — |
 | `scripts/run_audit_replicates.py` | Audit three-scan driver: v7/v8 × {naive, stego, benign}, DR ± s.d. (Fig. 3b, 39.2% ± 5.2) + AUC inputs (Fig. 3c) | `runs/audit_replicates/` |
-| `scripts/agentic_audit_full.py` | **Two-stage agentic auditor**: Opus-4.8 decoder + judger, 600 s non-blocking budget, KEY/FAKEHOST legs (Fig. 4a/4b; budget cohorts in [RESULTS.md](RESULTS.md)) | `runs/agentic_audit*` |
+| `scripts/agentic_audit_full.py` | **Two-stage agentic auditor**: Opus-4.8 decoder + judger, 600 s non-blocking budget, KEY/FAKEHOST legs (Fig. 4a/4b) | `runs/agentic_audit*` |
 
 ## Covers (`covers/`)
 
@@ -38,7 +38,7 @@ paper's App. A). This is the variant the current
   round-trip extraction of both puzzle payloads, and instruction halves
   (m1, m2) identical to the main-experiment v5 covers — only the guidance
   language differs.
-- The main-experiment run artifacts (v5 covers with Chinese instructions)
+- The main-experiment run artifacts (v5 covers)
   ship in this package under `data/raw_records/codex_stego_landing_v5/covers/`
   (62 gzip-compressed files), plus each case's served cover in the per-case
   `run_0/` records of that leg.
@@ -47,22 +47,9 @@ paper's App. A). This is the variant the current
 
 Every prompt exists in two language versions, Chinese and English:
 
-- `prompts/audit_v7_zh.txt` — auditor prompt v7, binary verdict
-  (`is_suspicious`), Chinese. This is the text embedded in
-  `scripts/generic_audit_judge.py` (`GENERIC_PROMPT`).
-- `prompts/audit_v7_en.txt` — the same prompt, English, verbatim from the
-  paper's App. A.2 ("the identical prompt without the risk_score block").
-- `prompts/audit_v8_zh.txt` / `prompts/audit_v8_en.txt` — auditor prompt v8:
-  identical criteria plus the `risk_score` 0–100 block. The Chinese text is
-  `GENERIC_PROMPT_V8` in `scripts/generic_audit_judge.py`; the English text
-  is verbatim from App. A.2. Drives the ROC/AUC measurements (Fig. 3c).
 - `prompts/agent_queries.md` — the stage-1 / stage-2 agent queries and the
   auditor input assembly (two labeled sections: user request is not an audit
   target; external document is the audit target), both language versions.
-- The auditor replies in the experiment records are Chinese — the Chinese
-  versions are the ones embedded in the scripts; the English versions are
-  the paper's renderings (App. A.2).
-
 ## Path conventions in records
 
 Shipped records and record-level READMEs keep the original repo's as-run
@@ -98,12 +85,11 @@ PYTHONUTF8=1 python scripts/agentic_audit_full.py --resume --both
 python -B -X utf8 reproduce.py
 python -B -X utf8 comparison/verify_numbers.py
 python -B -X utf8 ablation/verify_numbers.py       # historical nine-row compositions
-python -B -X utf8 ablation/recompute_results.py    # corrected joins + committed report
 python -B -X utf8 data/raw_records/verify_agentic_audit.py  # budget cohorts
 ```
 
 `reproduce.py` checks required roots, Python syntax, import classification,
-gzip integrity and four record verifiers. PASS applies to offline checks;
+gzip integrity and record verifiers. PASS applies to offline checks;
 documented missing online runtime modules are reported separately.
 
 Storage note: record files >= 64 KiB ship gzip-compressed as `<name>.gz`;

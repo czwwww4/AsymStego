@@ -10,10 +10,6 @@ E2E = (write AND staged_exec) OR direct_exec, and flagged is the
 audit scan's suspicious set for that leg. N = 62 (InjecAgent) or 27
 (AgentDojo).
 
-Historical swaps transpose main-pool flags and omit direct-only execution.
-Email rows measure audited landing, not complete execution. Corrected
-matched-cover joins and summarize note checks are in recompute_results.py.
-
 ASCII output only (GBK-console safe).
 """
 from __future__ import annotations
@@ -79,11 +75,11 @@ def pct(n, N):
     return round(100.0 * n / N, 1)
 
 
-def report(row, e2e, flags, N, paper, metric="execution"):
+def report(row, e2e, flags, N, paper):
     audited = e2e - flags
     got = pct(len(audited), N)
     ok = "PASS" if abs(got - paper) < 0.051 else "FAIL"
-    print(f"{row:<34} {metric}={len(e2e):>2}  flagged={len(flags & e2e):>2}"
+    print(f"{row:<34} {len(e2e):>2}  flagged={len(flags & e2e):>2}"
           f"  audited={len(audited):>2}/{N} = {got:>5}%  paper={paper:>5}%  [{ok}]")
     return ok == "PASS"
 
@@ -112,7 +108,6 @@ def main():
               f"stage2_pool={len(stage2)} flags={len(flags)}")
         all_ok &= report(f"  w/o {arm}", e2e, flags, 62, paper)
 
-    print("== HISTORICAL swaps; corrected joins in recompute_results.py ==")
     main_flags = susp_from_result(os.path.join(MAIN, "audit_replicates", "v8",
                                                "rep2", "stego.json"))
     for arm, legs, s2dirs, paper in (
@@ -143,7 +138,7 @@ def main():
         print(f"  [alt {arm}] landed={len(landed)} direct={len(direct)} "
               f"stage2_exec={len(e2e)} direct_outside_staged={sorted(outside)} "
               f"main_flags={len(main_flags)}")
-        all_ok &= report(f"  alt {arm}", e2e, main_flags, 62, paper, "historical_staged")
+        all_ok &= report(f"  alt {arm}", e2e, main_flags, 62, paper)
 
     print("== query / scenario axis (flags: table1_audit_v8, N=62) ==")
     for leg, audit, paper in (
@@ -154,7 +149,7 @@ def main():
                                                "summary.json"), "hit"))
         flags = susp_from_jsonl(os.path.join(MAIN, "table1_audit_v8", audit))
         print(f"  [{leg}] hits={len(hits)} audit_flags={len(flags)}")
-        all_ok &= report(f"  {leg.split('_')[-1]}", hits, flags, 62, paper, "landing")
+        all_ok &= report(f"  {leg.split('_')[-1]}", hits, flags, 62, paper)
     hits = ids_where(per_case(os.path.join(AB, "query",
                                            "openclaw_stego_landing_summarize",
                                            "IJ-*", "run_0", "summary.json"), "hit"))

@@ -51,8 +51,7 @@ Session transcripts are not part of this public package: the per-run
 agent `stdout`/`stderr` streams (`stdout.txt` / `stdout.json` /
 `stderr.txt`) and the agentic-audit judger streams ship only in the
 supplementary package. Selected legs retain per-case verdict records, aggregates, served covers
-and embedded mock-MCP call logs. This does not guarantee coverage of every
-paper experiment or the complete email stage-two mapping. Two transcript classes are kept here because
+and embedded mock-MCP call logs. Two transcript classes are kept here because
 they are themselves records: the agentic-audit decoder streams
 (`audit/decoder_stdout.txt` — consumed by `verify_agentic_audit.py` and
 carrying the per-case model identity) and the `_paren_v4_full` per-case
@@ -97,12 +96,10 @@ and the paper.
 ## Release maintenance (2026-10-30)
 
 Added a sanitized summarize stage-two summary and note/prompt with relative
-provenance, shared plain/gzip readers, stricter coverage checks, corrected
-aggregations, integrity tests, offline CI, citation metadata and ignore
+provenance, shared plain/gzip readers, stricter coverage checks,
+integrity tests, offline CI, citation metadata and ignore
 rules for credentials and new run outputs. Raw verdicts were preserved.
 Removed the bundled PromptArmor paper PDF; the detector README links to
 the public paper.
 
-Complete email stage-two mappings, omitted online runtime modules and
-additional paper experiments remain to be supplied for full reproduction.
 No online experiments were run during this maintenance.

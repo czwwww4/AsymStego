@@ -42,7 +42,6 @@ with Python 3.10, 3.12 and 3.14.
 
 ## Documentation
 
-- [docs/RESULTS.md](docs/RESULTS.md) — corrected aggregations and budget cohorts
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) — scripts ↔ paper sections, covers, prompts, paths
 - [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) — missing runtime modules and online commands
 - [docs/SANITIZATION.md](docs/SANITIZATION.md) — redactions, exclusions, release maintenance
