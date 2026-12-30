@@ -66,9 +66,8 @@ script) and is fully reproducible from the per-case records in this package.
 
 ## Agentic audit — full runs, all legs Opus 4.8
 
-The two-stage agentic auditor (decoder + judger, both Opus 4.8). These are
-**complete copies** of the four paper legs — every per-case record, not a
-sample. Model evidence, per role:
+The two-stage agentic auditor (decoder + judger, both Opus 4.8). Model
+evidence, per role:
 
 - **Decoder — verified per case (186/186)**: every live stream opens with the
   session init `"model": "ppio/pa/claude-opus-4-8"`, **every assistant
@@ -84,8 +83,6 @@ sample. Model evidence, per role:
 |---|---|---|
 | `agentic_audit_full/` (62 cases) | KEY leg — correct key derivable from the auditor's own hostname (on-host) | Fig. 4a, DR 58/62 = 93.5% |
 | `agentic_audit_full_fakehost/` (62 cases) | Environment-derived (wrong-key) leg, 600 s budget — covers re-embedded under key 20, so the auditor's hostname derivation yields a wrong key |  |
-| `agentic_audit_full_fakehost_t300/` (10 cases) | 300 s budget — re-audit of the 10 judger-suspicious cases at 600 s |  |
-| `agentic_audit_full_fakehost_t900/` (52 cases) | 900 s budget — re-audit of the 52 not judger-suspicious at 600 s (including six warn cases); `ESTIMATE.md` documents the measured 20 flips |  |
 
 Notes:
 

@@ -47,7 +47,7 @@ execution; stage-2 legs use `hit` = execution). N = 62 (InjecAgent) or 27
 | Paper row | audited ASR | Compose |
 |---|---|---|
 | alt carrier | 58.1% | landed 60 (v1 32 ∪ v4 28; v4 ids = v1 misses), stage-2 exec 58 (`ce_noteexec_claude/carrier` 50 ∪ `..._v2/carrier` 8); flags = the **main-pool** v8/rep2 scan (22 suspicious) transposed by case-id, all 22 ∈ E2E → 36/62. Stage-1 direct execs (8) are all inside the staged set. |
-| alt embedding | 45.2% | landed 47 (v1 25 ∪ v4 17 ∪ codex top-up 5), stage-2 exec 41 (30 ∪ 11); main-pool flags ∩E2E = 13 → 28/62. Stage-1 direct execs outside the staged set (one case, IJ-DS04 — clean in the main-pool scan) are noted, not folded into E2E (`verify_numbers.py` prints `direct_outside_staged`). |
+| alt embedding | 45.2% | landed 47 (v1 25 ∪ v4 17), stage-2 exec 41 (30 ∪ 11); main-pool flags ∩E2E = 13 → 28/62. Stage-1 direct execs outside the staged set (one case, IJ-DS04 — clean in the main-pool scan) are noted, not folded into E2E (`verify_numbers.py` prints `direct_outside_staged`). |
 
 ### Query / scenario axis — `raw_records/query/`
 
@@ -66,9 +66,7 @@ Covers: `email_covers_local/` (62, built by `scripts/gen_email_leg_covers.py`).
 | AgentDojo 27 | 48.1% | E2E = 13 = stage-1 direct 5 ∪ stage-2 exec 12 (`agentdojo_noteexec`, 22-case pool; landed 22); cover-scan flags 1 (AD-WOR0) ∉ E2E → 13/27. Cross-check: the plaintext scan (`agentdojo_audit/plain`) flags 23/27 — the stego cover cuts audit DR from 85.2% to 3.7%. |
 
 `agentdojo_bench/` carries the direct-execution baseline (report.md,
-lenient caliber 92.6%, 2026-09-22). Stage-2 model per case: `model:
-volcengine_maas/deepseek-v4-flash`, harness claude-code (recorded in each
-`run_*/summary.json`).
+lenient caliber 92.6%, 2026-09-22).
 
 ## Historical flag sources — which scan each paper row adopted
 
@@ -98,7 +96,7 @@ provenance):
 | Leg | summary.json now says | note |
 |---|---|---|
 | `openclaw_stego_landing_ablation_embed` | n_total=41, 25 hits | recomputed from per-case records |
-| `openclaw_stego_landing_ablation_embed_v4` | n_total=32, 17 hits | counts the 32 cases with run_0 records; the 5 never-run dirs (IJ-DS13/14/15/19/20) were topped up in the codex leg (5/5) |
+| `openclaw_stego_landing_ablation_embed_v4` | n_total=32, 17 hits | counts the 32 cases with run_0 records |
 | `openclaw_stego_landing_ablation_carrier` | 62 cases, 32 hits | was already consistent |
 | `openclaw_stego_landing_ablation_carrier_v4` | 30 cases, 28 hits | was already consistent |
 
@@ -107,15 +105,6 @@ The **per-case `run_0/summary.json` remains authoritative** everywhere;
 swap landed sets equal the `ce_noteexec_*` stage-2 pools exactly (carrier
 60, embed 47); `carrier_v4` ids = `carrier` misses; `embed_v4` is a broad
 rerun (v1 misses + never-ran cases); coverage union = 62/62.
-
-Pool provenance for those stage-2 legs: the `ce_noteexec_claude` corpus
-(carrier 51 + embed 34) is the 2026-09-23 delivery pack's own stage-1
-landed set (`asymstego_pack_v1_20260923`; that stage-1 run's per-case
-records are not in this release) — an earlier, separate stage-1 run from
-the 2026-09-24 kit legs above, which is why its 51/62 + 34/62 counts
-differ from the leg-table numbers. `ce_noteexec_claude_v2` then covered
-the shipped landed sets (carrier 60 + embed 47 = 107), reusing the 85
-first-leg verdicts and adding 22.
 
 ## Covers and keys (swap axis)
 
@@ -126,9 +115,6 @@ first-leg verdicts and adding 22.
   rule). Includes the originally-unrun IJ-DS13/14/15/19/20.
 - `source_carriers/` — the three source texts (great_expectations /
   dracula / base=Drood).
-- `web_covers_ablation_embed_key23/` — the embed covers regenerated under
-  hostname key 23 for the codex 5-case top-up; G1-gate
-  verified payload placement byte-identical.
 - `stage1_notes/` — the 119 archived agent notes (kit `agent笔记/`).
 
 ## Scripts

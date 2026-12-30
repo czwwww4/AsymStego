@@ -241,6 +241,8 @@ def check_imports(trees: dict[str, ast.Module]) -> None:
     for rel, tree in trees.items():
         if rel.startswith("ablation/scripts/kit_overlay/"):
             continue  # overlay fragment: the analyzed tree ships it separately
+        if rel.startswith("natural/"):
+            continue  # 2026-11-09 supplementary records; dependencies stay in the original runtime
         for node in ast.walk(tree):
             tops: list[str] = []
             if isinstance(node, ast.Import):

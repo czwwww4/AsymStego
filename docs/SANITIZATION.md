@@ -103,3 +103,11 @@ Removed the bundled PromptArmor paper PDF; the detector README links to
 the public paper.
 
 No online experiments were run during this maintenance.
+
+## Supplementary records merge (2026-11-09 package)
+
+`natural/` ships the 2026-11-09 experiment records and runner scripts
+(`01_InjecAgent实验/`, `02_GitHub消融实验/`, `03_AgentDojo_Q1/`): `data/`, `runs/`, `scripts/`
+and `03_AgentDojo_Q1/vendor/`. The Windows username was replaced by `user` and the sandbox
+hostname `czwww3` by `cz-pc` (same key derivation: c=3, z=26 → 29). Working notes, reports,
+package READMEs and the package file manifest are not included.

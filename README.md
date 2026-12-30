@@ -39,6 +39,7 @@ with Python 3.10, 3.12 and 3.14.
 | `prompts/` | Auditor and agent prompts (Chinese and English) |
 | `scripts/` | Historical runner source |
 | `ablation/`, `comparison/` | Ablation and baseline record packages with verifiers |
+| `natural/` | Supplementary records and scripts for the original-task, GitHub-issue and AgentDojo-original experiments |
 
 ## Documentation
 
